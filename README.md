@@ -48,3 +48,9 @@ Sur Windows, les liens ouvrant une nouvelle fenêtre créent un onglet WarLike. 
 Ces corrections ne transforment pas Cloudflare Pages en moteur Chromium distant : les sites qui interdisent les iframes restent indisponibles dans la version Web. Aucun proxy ni serveur de navigation distant n’est configuré sur ce projet.
 
 `npm run check` couvre aussi le panneau masqué, la navigation native, les nouveaux onglets et les URL locales avec port. Le rendu réel de l’application Electron sous Windows reste à valider sur Windows.
+
+## Version 0.2.2 — feuilles de style du paquet Windows, politique de la version Web
+
+- **Paquet Windows** : `index.html` charge `design-system/warlike-foundation.css`, `design-system/warlike-shell.css` et `warlike-update-status.css`, mais ces fichiers n'étaient pas dans la liste `build.files` d'electron-builder. L'application installée s'ouvrait donc sans ces trois feuilles. Elles sont ajoutées, et un test vérifie que tout fichier chargé par l'interface est empaqueté. Le paquet lui-même n'a pas été reconstruit ni essayé sous Windows.
+- **Version Web** : `_headers` ajoute une politique de sécurité. L'interface ne charge que le code de ce dépôt ; `frame-src` autorise les pages ouvertes dans un onglet, chacune enfermée dans son iframe. L'application Windows ne lit pas ce fichier : sa sécurité reste dans `script/main.js`.
+- Les règles du dépôt sont dans `AGENTS.md`.

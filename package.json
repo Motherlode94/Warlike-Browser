@@ -1,6 +1,6 @@
 {
   "name": "warlike-browser",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "WarLike Browser - navigateur de bureau Chromium",
   "main": "script/main.js",
   "scripts": {
@@ -22,6 +22,8 @@
       "index.html",
       "css/**/*",
       "script/**/*",
+      "design-system/**/*",
+      "warlike-update-status.css",
       "package.json"
     ],
     "asar": true,
