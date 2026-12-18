@@ -1,0 +1,8 @@
+# Version Web de démonstration (Cloudflare Pages). L'application Windows (Electron) ne lit pas ce fichier :
+# sa sécurité est réglée dans script/main.js.
+# L'interface ne charge que le code de ce dépôt. frame-src autorise les pages que l'utilisateur ouvre dans un onglet :
+# c'est la fonction même du navigateur ; chaque page reste enfermée dans son iframe (attribut sandbox).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https: http:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
